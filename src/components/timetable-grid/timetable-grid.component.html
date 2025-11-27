@@ -1,0 +1,50 @@
+<div class="flex flex-col items-center justify-center min-h-screen p-6">
+  <div class="w-full max-w-4xl mx-auto">
+    <!-- Header -->
+    <div class="text-center mb-12">
+      <div class="flex items-center justify-center gap-3 mb-4">
+        <svg class="h-10 w-10 text-indigo-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h12A2.25 2.25 0 0 0 20.25 14.25V3m-16.5 0h16.5m-16.5 0H3.75m16.5 0H20.25m0 0C21.216 3 22 3.784 22 4.75v9.5A2.25 2.25 0 0 1 19.75 16.5H4.25A2.25 2.25 0 0 1 2 14.25v-9.5C2 3.784 2.784 3 3.75 3M9 13.5v3M12 12v4.5m3-3v3" />
+        </svg>
+        <h1 class="text-4xl font-bold text-slate-800 tracking-tight bg-gradient-to-r from-indigo-600 to-sky-500 bg-clip-text text-transparent">Hệ thống TKB Thông minh</h1>
+      </div>
+      <p class="text-lg text-slate-600">Chọn một tác vụ để bắt đầu quản lý thời khóa biểu của bạn.</p>
+    </div>
+
+    <!-- Action Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- Card 1: Automatic Setup -->
+      <a routerLink="/wizard" class="group block p-8 bg-white/60 backdrop-blur-lg rounded-2xl shadow-xl hover:shadow-2xl hover:-translate-y-2 border border-slate-200/80 transition-all duration-300">
+        <div class="flex items-center justify-center h-16 w-16 bg-indigo-100 rounded-full mb-6">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 text-indigo-600">
+             <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456Z" />
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-slate-800 mb-2">Lập TKB Tự động</h3>
+        <p class="text-slate-500 text-justify">Sử dụng quy trình hướng dẫn thông minh để thiết lập các ràng buộc và tạo lịch tự động.</p>
+      </a>
+
+      <!-- Card 2: Manual Setup -->
+      <a routerLink="/manual-schedule" class="group block p-8 bg-white/60 backdrop-blur-lg rounded-2xl shadow-xl hover:shadow-2xl hover:-translate-y-2 border border-slate-200/80 transition-all duration-300">
+        <div class="flex items-center justify-center h-16 w-16 bg-slate-100 rounded-full mb-6">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 text-slate-600">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-slate-800 mb-2">Lập TKB Thủ công</h3>
+        <p class="text-slate-500 text-justify">Tự tay kéo thả, sắp xếp các tiết học để tạo thời khóa biểu theo ý muốn.</p>
+      </a>
+
+      <!-- Card 3: View Timetables -->
+       <a routerLink="/timetables" class="group block p-8 bg-white/60 backdrop-blur-lg rounded-2xl shadow-xl hover:shadow-2xl hover:-translate-y-2 border border-slate-200/80 transition-all duration-300">
+        <div class="flex items-center justify-center h-16 w-16 bg-sky-100 rounded-full mb-6">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 text-sky-600">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h12A2.25 2.25 0 0 1 20.25 6v12A2.25 2.25 0 0 1 18 20.25H6A2.25 2.25 0 0 1 3.75 18V6ZM3.75 12h16.5m-16.5 0V6.75m0 5.25v5.25m16.5-5.25V6.75m0 5.25v5.25M12 3.75v16.5" />
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-slate-800 mb-2">Xem TKB Đang Dùng</h3>
+        <p class="text-slate-500 text-justify">Xem, quản lý và in các thời khóa biểu hiện đang được áp dụng tại trường.</p>
+      </a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,305 @@
+<div class="max-w-screen-2xl mx-auto pb-4 px-4 sm:px-6 lg:px-8 h-screen flex flex-col">
+  <!-- Header -->
+  <div class="flex-shrink-0">
+    <div class="flex justify-between items-center mb-4">
+      <div class="flex items-center gap-4">
+          <div class="flex-shrink-0 w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7 text-indigo-600">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+              </svg>
+          </div>
+          <div>
+              <h2 class="text-2xl font-bold text-slate-800">
+                @if (viewMode() === 'class') {
+                  Lập Thời khóa biểu Thủ công
+                } @else {
+                  Lịch dạy của Giáo viên
+                }
+              </h2>
+              <p class="mt-1 text-sm text-slate-500">
+                 @if (viewMode() === 'class') {
+                  Kéo và thả các môn học vào lưới để sắp xếp thời khóa biểu.
+                } @else {
+                  Xem và quản lý lịch dạy chi tiết cho từng giáo viên.
+                }
+              </p>
+          </div>
+      </div>
+      <a routerLink="/" class="flex items-center gap-2 text-sm font-semibold text-indigo-600 hover:text-indigo-800 transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+        </svg>
+        Về trang chủ
+      </a>
+    </div>
+
+    <!-- Class Selector (Only in Class View) -->
+    @if(viewMode() === 'class') {
+      <div class="mb-2">
+          <label for="class-selector" class="block text-sm font-medium text-slate-700">Chọn lớp học:</label>
+          <select id="class-selector" 
+                  class="mt-1 block w-full max-w-xs pl-3 pr-10 py-2 text-base bg-white border border-slate-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md"
+                  (change)="onClassChange($event)">
+              @for(class of classes(); track class.id) {
+                  <option [value]="class.id" [selected]="class.id === selectedClass()?.id">{{ class.name }}</option>
+              }
+          </select>
+      </div>
+    }
+  </div>
+
+  <!-- Main Content -->
+  @if (viewMode() === 'class') {
+    <!-- CLASS VIEW -->
+    <div class="flex-grow flex gap-6 overflow-hidden">
+      <!-- Left Panel: Unscheduled Subjects for Class -->
+      <div class="w-1/4 flex flex-col">
+        <h3 class="text-lg font-semibold text-slate-800 mb-2 flex-shrink-0">Môn học cần xếp</h3>
+        <div class="space-y-2 mb-3 text-sm">
+          <p class="font-bold text-blue-700 bg-blue-100 rounded-md p-2">* Số trong vòng tròn là số tiết còn lại cần xếp.</p>
+          <p class="font-bold text-red-700 bg-red-100 rounded-md p-2">* Kéo và thả các môn học vào lưới để sắp xếp.</p>
+        </div>
+        <div class="flex-grow bg-white/60 backdrop-blur-lg rounded-xl shadow-lg border border-slate-200/80 p-4 overflow-y-auto" 
+            (dragover)="onDragOver($event)" 
+            (drop)="onDropToList($event)">
+          <div class="space-y-3">
+            @for(subject of subjectsForSelectedClass(); track subject.id) {
+              @if(subject.remainingPeriods > 0) {
+                <div 
+                  [draggable]="true"
+                  (dragstart)="onDragStart($event, subject, { view: 'class', type: 'list' })"
+                  class="p-3 bg-white rounded-lg shadow-md border border-slate-200 cursor-grab active:cursor-grabbing flex justify-between items-center transition-shadow hover:shadow-lg">
+                  
+                  <div class="flex-grow pr-3">
+                      <div class="font-semibold text-slate-800">{{ subject.name }}</div>
+                      <div class="text-xs text-slate-500">{{ subject.teacher.name }}</div>
+                
+                      <div class="mt-2 pt-2 border-t border-slate-200/80 flex items-center justify-between text-xs text-slate-600">
+                        <div class="flex items-center gap-1.5" title="Tổng số tiết tối đa/tuần của giáo viên">
+                          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7" /></svg>
+                          <span>{{ subject.teacher.maxPeriodsPerWeek }} tiết</span>
+                        </div>
+                        <div class="flex items-center gap-1.5" title="Số tiết đã phân công của giáo viên">
+                          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                          <span [class.text-red-600]="subject.teacher.remainingPeriods <= 0"
+                                [class.font-bold]="subject.teacher.remainingPeriods <= 0">
+                            Đã xếp: {{ subject.teacher.assignedPeriods }}
+                          </span>
+                        </div>
+                      </div>
+                  </div>
+
+                  <div class="flex-shrink-0 text-sm font-bold text-indigo-600 bg-indigo-100 rounded-full h-8 w-8 flex items-center justify-center" title="Số tiết còn lại của môn này cho lớp này">
+                      {{ subject.remainingPeriods }}
+                  </div>
+                </div>
+              }
+            }
+            @if(allSubjectsScheduled()) {
+              <div class="text-center p-6 text-slate-500">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="mx-auto h-12 w-12 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <p class="mt-2 font-semibold">Đã xếp hết các môn!</p>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Panel: Timetable Grid for Class -->
+      <div class="w-3/4 flex flex-col">
+          <div class="flex justify-between items-center mb-3 flex-shrink-0">
+            <h3 class="text-lg font-semibold text-slate-800">Thời khóa biểu cho {{ selectedClass()?.name }}</h3>
+            <button (click)="toggleViewMode()" class="flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-blue-500 text-white font-bold py-2 px-4 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 text-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+                </svg>
+                Cách 2: Tạo thời khóa biểu theo giáo viên
+            </button>
+          </div>
+          <div class="flex-grow overflow-auto bg-white/60 backdrop-blur-lg rounded-xl shadow-lg border border-slate-200/80">
+              <table class="min-w-full text-center text-sm h-full border-collapse">
+                <thead class="bg-slate-200/60 sticky top-0 z-10">
+                  <tr>
+                    <th class="p-3 font-semibold text-slate-600 w-24 border border-slate-300">Buổi</th>
+                    <th class="p-3 font-semibold text-slate-600 w-16 border border-slate-300">Tiết</th>
+                    @for(day of daysOfWeek; track day) { <th class="p-3 font-semibold text-slate-600 border border-slate-300">{{day}}</th> }
+                  </tr>
+                </thead>
+                <tbody class="bg-white">
+                  @for(period of periods; track period; let pIndex = $index) {
+                    <tr class="h-16">
+                      @if (pIndex === 0) { <td class="p-3 font-semibold text-slate-700 align-middle bg-slate-100 border border-slate-200" rowspan="5">Sáng</td> }
+                      @if (pIndex === 5) { <td class="p-3 font-semibold text-slate-700 align-middle bg-slate-100 border border-slate-200" rowspan="5">Chiều</td> }
+                      <td class="p-3 font-medium text-slate-800 bg-slate-100 align-middle border border-slate-200">{{period}}</td>
+                      @for(day of daysOfWeek; track day; let dIndex = $index) {
+                        <td class="p-1 align-middle border border-slate-200" (dragover)="onDragOver($event)" (drop)="onDrop($event, dIndex, pIndex)">
+                            @let conflict = teacherConflicts()['d' + dIndex + '-p' + pIndex];
+                            @if(timetableGrid()[pIndex][dIndex]; as cell) {
+                                  <div [draggable]="true" (dragstart)="onDragStart($event, cell, { view: 'class', type: 'grid', day: dIndex, period: pIndex })"
+                                      class="h-full w-full bg-teal-100 rounded-md flex flex-col items-center justify-center cursor-grab active:cursor-grabbing border-2 border-teal-200 shadow-sm p-1 text-center">
+                                      <div class="font-bold text-teal-800 leading-tight">{{ cell.subject?.abbreviation }}</div>
+                                      <div class="text-xs text-teal-700 leading-tight mt-0.5">{{ cell.teacher?.name }}</div>
+                                  </div>
+                            } @else if (conflict) {
+                                  <div class="h-full w-full bg-slate-200/70 rounded-md flex flex-col items-center justify-center p-1 text-center cursor-not-allowed"
+                                      title="Giáo viên {{conflict.teacherName}} đã có lịch dạy môn {{conflict.subjectAbbreviation}} tại lớp {{conflict.className}}">
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-500 mb-0.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zM8.5 5.5a1.5 1.5 0 103 0V9H8.5V5.5z" clip-rule="evenodd" /></svg>
+                                      <div class="font-bold text-slate-700 text-xs leading-tight">{{ conflict.subjectAbbreviation }}</div>
+                                      <div class="font-semibold text-slate-600 text-xs leading-tight">{{ conflict.teacherName }}</div>
+                                      <div class="text-xs text-slate-500 leading-tight">@ {{ conflict.className }}</div>
+                                  </div>
+                            }
+                        </td>
+                      }
+                    </tr>
+                  }
+                </tbody>
+              </table>
+          </div>
+      </div>
+    </div>
+  } @else {
+    <!-- TEACHER VIEW -->
+    @if (!selectedTeacherForSchedule()) {
+      <!-- Teacher List View -->
+      <div class="flex-grow overflow-hidden flex flex-col">
+          <div class="flex justify-end items-center mb-3 flex-shrink-0">
+              <button (click)="toggleViewMode()" class="flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-blue-500 text-white font-bold py-2 px-4 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 text-sm">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h12A2.25 2.25 0 0 1 20.25 6v12A2.25 2.25 0 0 1 18 20.25H6A2.25 2.25 0 0 1 3.75 18V6ZM3.75 12h16.5" /></svg>
+                  Cách 1: Tạo thời khóa biểu theo lớp học
+              </button>
+          </div>
+          <div class="flex-grow overflow-y-auto bg-white/60 backdrop-blur-lg rounded-xl shadow-lg border border-slate-200/80 p-4 sm:p-6">
+              <div class="space-y-4 max-w-5xl mx-auto">
+                @for(department of teacherDepartments(); track department.name) {
+                  <div class="bg-white/70 rounded-xl shadow-md border border-slate-200/80 overflow-hidden transition-all duration-300">
+                    <button (click)="toggleDepartment(department.name)" class="w-full flex justify-between items-center p-5 text-left hover:bg-slate-50/50 transition-colors">
+                      <h3 class="text-lg font-bold text-slate-800">{{ department.name }}</h3>
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5 text-slate-500 transition-transform duration-300" [class.rotate-180]="activeDepartment() === department.name"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
+                    </button>
+                    @if(activeDepartment() === department.name) {
+                      <div class="px-5 pb-5 border-t border-slate-200/80">
+                        <ul class="divide-y divide-slate-200/80 -my-2">
+                          @for(teacher of department.teachers; track teacher.id) {
+                            <li class="py-4 flex justify-between items-center">
+                              <div class="flex items-center gap-4">
+                                  <div class="w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center text-slate-600 font-bold">{{ teacher.name.split(' ').pop()?.charAt(0) }}</div>
+                                  <div>
+                                      <p class="font-semibold text-slate-900">{{ teacher.name }}</p>
+                                      <p class="text-sm text-slate-500">Đã xếp: {{ teacher.assignedPeriods }} / {{ teacher.maxPeriodsPerWeek }} tiết</p>
+                                  </div>
+                              </div>
+                              <button (click)="selectTeacherForSchedule(teacher)" class="text-sm font-semibold text-indigo-600 hover:text-indigo-800 transition-colors flex items-center gap-1">
+                                Xem lịch <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" /></svg>
+                              </button>
+                            </li>
+                          }
+                        </ul>
+                      </div>
+                    }
+                  </div>
+                }
+              </div>
+          </div>
+      </div>
+    } @else {
+      <!-- Individual Teacher Schedule View -->
+      @if (selectedTeacherForSchedule(); as teacher) {
+        <div class="flex-grow flex gap-6 overflow-hidden">
+            <!-- Left Panel: Unscheduled Assignments for Teacher -->
+            <div class="w-1/4 flex flex-col">
+                <div class="mb-3">
+                    <button (click)="backToTeacherList()" class="flex items-center gap-2 text-sm font-semibold text-indigo-600 hover:text-indigo-800 transition-colors mb-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" /></svg>
+                        Tất cả giáo viên
+                    </button>
+                    <h3 class="text-lg font-semibold text-slate-800">Phân công cần xếp</h3>
+                    <p class="text-sm text-slate-500">cho giáo viên {{ teacher.name }}</p>
+                </div>
+                <div class="flex-grow bg-white/60 backdrop-blur-lg rounded-xl shadow-lg border border-slate-200/80 p-4 overflow-y-auto"
+                     (dragover)="onDragOver($event)" (drop)="onDropToList($event)">
+                    <div class="space-y-3">
+                        @for(item of unscheduledAssignmentsForTeacher(); track item.assignmentId) {
+                          <div [draggable]="true" (dragstart)="onDragStart($event, item, { view: 'teacher', type: 'list' })"
+                              class="p-3 bg-white rounded-lg shadow-md border border-slate-200 cursor-grab active:cursor-grabbing flex justify-between items-center transition-shadow hover:shadow-lg">
+                              <div>
+                                  <div class="font-semibold text-slate-800">{{ item.subject.name }}</div>
+                                  <div class="text-xs text-slate-500">{{ item.class.name }}</div>
+                              </div>
+                              <div class="text-sm font-bold text-indigo-600 bg-indigo-100 rounded-full h-8 w-8 flex items-center justify-center" title="Số tiết còn lại cần xếp">
+                                  {{ item.remainingPeriods }}
+                              </div>
+                          </div>
+                        }
+                        @if (unscheduledAssignmentsForTeacher().length === 0) {
+                            <div class="text-center p-6 text-slate-500">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="mx-auto h-12 w-12 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                <p class="mt-2 font-semibold">Đã xếp hết phân công!</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+            <!-- Right Panel: Timetable Grid for Teacher -->
+            <div class="w-3/4 flex flex-col">
+                <div class="flex justify-between items-center mb-3 flex-shrink-0">
+                    <h3 class="text-lg font-semibold text-slate-800">Thời khóa biểu của {{ teacher.name }}</h3>
+                    <div class="flex items-center gap-4">
+                        <div class="flex items-center gap-2 text-sm font-semibold">
+                            <span>Đã quá số tiết tối đa:</span>
+                            @if (teacher.assignedPeriods > teacher.maxPeriodsPerWeek) {
+                                <span class="font-bold text-red-700 px-2.5 py-1 bg-red-100 rounded-full">Vượt</span>
+                            } @else {
+                                <span class="font-bold text-green-700 px-2.5 py-1 bg-green-100 rounded-full">Chưa vượt</span>
+                            }
+                        </div>
+                        <div 
+                            class="text-sm font-semibold px-4 py-2 rounded-lg transition-colors"
+                            [class.bg-red-200]="teacher.assignedPeriods > teacher.maxPeriodsPerWeek"
+                            [class.text-red-800]="teacher.assignedPeriods > teacher.maxPeriodsPerWeek"
+                            [class.bg-blue-100]="teacher.assignedPeriods <= teacher.maxPeriodsPerWeek"
+                            [class.text-blue-800]="teacher.assignedPeriods <= teacher.maxPeriodsPerWeek"
+                        >
+                            Số tiết đã xếp: <span class="font-extrabold text-base">{{ teacher.assignedPeriods }}</span> / {{ teacher.maxPeriodsPerWeek }}
+                        </div>
+                    </div>
+                </div>
+                <div class="flex-grow overflow-auto bg-white/60 backdrop-blur-lg rounded-xl shadow-lg border border-slate-200/80">
+                    <table class="min-w-full text-center text-sm h-full border-collapse">
+                      <thead class="bg-slate-200/60 sticky top-0 z-10">
+                        <tr>
+                          <th class="p-3 font-semibold text-slate-600 w-24 border border-slate-300">Buổi</th>
+                          <th class="p-3 font-semibold text-slate-600 w-16 border border-slate-300">Tiết</th>
+                          @for(day of daysOfWeek; track day) { <th class="p-3 font-semibold text-slate-600 border border-slate-300">{{day}}</th> }
+                        </tr>
+                      </thead>
+                      <tbody class="bg-white">
+                        @for(period of periods; track period; let pIndex = $index) {
+                          <tr class="h-16">
+                            @if (pIndex === 0) { <td class="p-3 font-semibold text-slate-700 align-middle bg-slate-100 border border-slate-200" rowspan="5">Sáng</td> }
+                            @if (pIndex === 5) { <td class="p-3 font-semibold text-slate-700 align-middle bg-slate-100 border border-slate-200" rowspan="5">Chiều</td> }
+                            <td class="p-3 font-medium text-slate-800 bg-slate-100 align-middle border border-slate-200">{{period}}</td>
+                            @for(day of daysOfWeek; track day; let dIndex = $index) {
+                              <td class="p-1 align-middle border border-slate-200" (dragover)="onDragOver($event)" (drop)="onDrop($event, dIndex, pIndex)">
+                                  @if(teacherScheduleGrid()[pIndex][dIndex]; as cell) {
+                                      <div [draggable]="true" (dragstart)="onDragStart($event, cell, { view: 'teacher', type: 'grid', day: dIndex, period: pIndex })"
+                                          class="h-full w-full bg-sky-100 rounded-md flex flex-col items-center justify-center cursor-grab active:cursor-grabbing border-2 border-sky-200 shadow-sm p-1 text-center">
+                                          <div class="font-bold text-sky-800 leading-tight">{{ cell.class?.name }}</div>
+                                          <div class="text-xs text-sky-700 leading-tight mt-0.5">Môn: {{ cell.subject?.abbreviation }}</div>
+                                      </div>
+                                  }
+                              </td>
+                            }
+                          </tr>
+                        }
+                      </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+      }
+    }
+  }
+</div>

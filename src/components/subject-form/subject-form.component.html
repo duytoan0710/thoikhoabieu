@@ -1,0 +1,150 @@
+<div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+  <!-- Header -->
+  <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+    <div>
+      <h2 class="text-3xl font-bold text-slate-800">Danh sách Thời khóa biểu</h2>
+      <p class="mt-1 text-slate-500">Quản lý, xem và ban hành các thời khóa biểu cho năm học.</p>
+    </div>
+    <div class="flex items-center gap-4">
+        <a routerLink="/" class="text-sm font-semibold text-slate-600 hover:text-indigo-600 transition-colors">
+          Về trang chủ
+        </a>
+        <a routerLink="/wizard" class="flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-blue-500 text-white font-bold py-2.5 px-5 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 text-sm">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+            <path d="M10.75 4.75a.75.75 0 00-1.5 0v4.5h-4.5a.75.75 0 000 1.5h4.5v4.5a.75.75 0 001.5 0v-4.5h4.5a.75.75 0 000-1.5h-4.5v-4.5z" />
+          </svg>
+          Tạo TKB mới
+        </a>
+    </div>
+  </div>
+  
+  <!-- Filters and Search -->
+   <div class="mb-6">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+      <!-- Filter Tabs -->
+      <div class="p-1.5 bg-slate-200/60 rounded-xl flex items-center gap-2 shadow-inner w-full sm:w-auto">
+        @let statuses = [{value: 'all', label: 'Tất cả'}, {value: 'Đang áp dụng', label: 'Đang áp dụng'}, {value: 'Bản nháp', label: 'Bản nháp'}, {value: 'Đã lưu trữ', label: 'Đã lưu trữ'}];
+        @for(status of statuses; track status.value) {
+          <button 
+            (click)="setFilter(status.value)"
+            class="w-full sm:w-auto py-2 px-4 rounded-lg text-sm font-semibold transition-all duration-300"
+            [class.bg-white]="filterStatus() === status.value"
+            [class.text-indigo-600]="filterStatus() === status.value"
+            [class.shadow]="filterStatus() === status.value"
+            [class.text-slate-600]="filterStatus() !== status.value"
+            [class.hover:bg-white/60]="filterStatus() !== status.value">
+            {{ status.label }}
+          </button>
+        }
+      </div>
+      <!-- Search Bar -->
+      <div class="relative w-full sm:w-auto sm:max-w-xs">
+          <input type="text" placeholder="Tìm kiếm TKB..." class="w-full pl-10 pr-4 py-2 text-sm border-slate-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+          <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+              <svg class="h-5 w-5 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+          </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Timetables List / Empty State -->
+  @if (filteredTimetables().length > 0) {
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      @for(item of filteredTimetables(); track item.id) {
+        <div class="bg-white rounded-2xl shadow-lg border border-slate-200/80 flex flex-col p-6 transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+          <!-- Card Header -->
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h3 class="font-bold text-lg text-slate-800">
+                TKB áp dụng từ {{ item.applyDate }}
+              </h3>
+              <p class="text-xs text-slate-500">
+                Tạo ngày: {{ item.createdAt }}
+              </p>
+            </div>
+            <span 
+              class="text-xs font-bold px-3 py-1 rounded-full whitespace-nowrap"
+              [class.bg-green-100]="item.status === 'Đang áp dụng'"
+              [class.text-green-800]="item.status === 'Đang áp dụng'"
+              [class.bg-yellow-100]="item.status === 'Bản nháp'"
+              [class.text-yellow-800]="item.status === 'Bản nháp'"
+              [class.bg-slate-100]="item.status === 'Đã lưu trữ'"
+              [class.text-slate-600]="item.status === 'Đã lưu trữ'"
+              >
+              {{ item.status }}
+            </span>
+          </div>
+
+          <!-- Card Body with Stats -->
+          <div class="flex-grow grid grid-cols-2 gap-4 border-y border-slate-200/80 py-4 mb-4 text-sm">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 flex items-center justify-center bg-indigo-100 rounded-lg text-indigo-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M5.5 3A2.5 2.5 0 003 5.5v2.5a.75.75 0 001.5 0V5.5a1 1 0 011-1h2.5a.75.75 0 000-1.5H5.5zM17 5.5a1 1 0 01-1 1h-2.5a.75.75 0 000 1.5H16a2.5 2.5 0 002.5-2.5V3a.75.75 0 00-1.5 0v2.5zM3 14.5A2.5 2.5 0 005.5 17h2.5a.75.75 0 000-1.5H5.5a1 1 0 01-1-1v-2.5a.75.75 0 00-1.5 0v2.5zM14.5 17a1 1 0 01-1-1v-2.5a.75.75 0 00-1.5 0V16a2.5 2.5 0 002.5 2.5h2.5a.75.75 0 000-1.5h-2.5z" /></svg>
+                </div>
+                <div>
+                    <p class="text-slate-500">Số lớp</p>
+                    <p class="font-semibold text-slate-700">{{ item.classCount }}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                 <div class="w-9 h-9 flex items-center justify-center bg-sky-100 rounded-lg text-sky-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M10 8a3 3 0 100-6 3 3 0 000 6zM3.465 14.493a1.23 1.23 0 00.41 1.412A9.957 9.957 0 0010 18c2.31 0 4.438-.784 6.131-2.095a1.23 1.23 0 00.41-1.412A9.99 9.99 0 0010 12c-2.31 0-4.438.784-6.131 2.095z" /></svg>
+                </div>
+                <div>
+                    <p class="text-slate-500">Số giáo viên</p>
+                    <p class="font-semibold text-slate-700">{{ item.teacherCount }}</p>
+                </div>
+              </div>
+          </div>
+
+          <!-- Card Actions -->
+          <div class="flex items-center justify-end gap-2">
+              <button class="p-2 text-slate-500 hover:bg-slate-100 hover:text-indigo-600 rounded-lg transition-colors" title="Chỉnh sửa">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M5.433 13.917l1.262-3.155A4 4 0 017.58 9.42l6.92-6.918a2.121 2.121 0 013 3l-6.92 6.918c-.383.383-.84.685-1.343.886l-3.154 1.262a.5.5 0 01-.65-.65z" /><path d="M3.5 5.75c0-.69.56-1.25 1.25-1.25H10A.75.75 0 0010 3H4.75A2.75 2.75 0 002 5.75v9.5A2.75 2.75 0 004.75 18h9.5A2.75 2.75 0 0017 15.25V10a.75.75 0 00-1.5 0v5.25c0 .69-.56 1.25-1.25 1.25h-9.5c-.69 0-1.25-.56-1.25-1.25v-9.5z" /></svg>
+              </button>
+               <button class="p-2 text-slate-500 hover:bg-slate-100 hover:text-indigo-600 rounded-lg transition-colors" title="Sao chép">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1a.75.75 0 000 1.5h1A3 3 0 0018 12.5V6.622a3 3 0 00-.879-2.121L13.999 1.38A3 3 0 0011.879 0H8.5A3 3 0 005.5 3v1.5a.75.75 0 001.5 0V3.5z" /><path d="M3 6.5A1.5 1.5 0 014.5 5h5A1.5 1.5 0 0111 6.5v8A1.5 1.5 0 019.5 16h-5A1.5 1.5 0 013 14.5v-8z" /></svg>
+              </button>
+              <button class="p-2 text-slate-500 hover:bg-slate-100 hover:text-red-600 rounded-lg transition-colors" title="Lưu trữ">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8.75 1A2.75 2.75 0 006 3.75v.443c-.795.077-1.58.22-2.365.468a.75.75 0 10.23 1.482l.149-.022.841 10.518A2.75 2.75 0 007.596 19h4.807a2.75 2.75 0 002.742-2.53l.841-10.52.149.023a.75.75 0 00.23-1.482A41.03 41.03 0 0014 4.193v-.443A2.75 2.75 0 0011.25 1h-2.5zM10 4c.84 0 1.673.025 2.5.075V3.75c0-.69-.56-1.25-1.25-1.25h-2.5c-.69 0-1.25.56-1.25 1.25v.325C8.327 4.025 9.16 4 10 4zM8.58 7.72a.75.75 0 00-1.5.06l.3 7.5a.75.75 0 101.5-.06l-.3-7.5zm4.34.06a.75.75 0 10-1.5-.06l-.3 7.5a.75.75 0 101.5.06l.3-7.5z" clip-rule="evenodd" /></svg>
+              </button>
+              <button class="ml-auto bg-slate-800 text-white font-semibold py-2 px-4 rounded-lg hover:bg-slate-900 transition-colors text-sm flex items-center gap-1.5">
+                Xem chi tiết
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" /></svg>
+              </button>
+          </div>
+        </div>
+      }
+    </div>
+  } @else {
+    <!-- Empty State -->
+    <div class="text-center py-24 px-6 bg-white/60 rounded-2xl shadow-lg border border-slate-200/80">
+      <svg class="mx-auto h-16 w-16 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h12A2.25 2.25 0 0120.25 6v12A2.25 2.25 0 0118 20.25H6A2.25 2.25 0 013.75 18V6zM3.75 12h16.5" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3.75v16.5" />
+      </svg>
+      <h3 class="mt-4 text-xl font-semibold text-slate-800">Không tìm thấy thời khóa biểu</h3>
+      <p class="mt-2 text-slate-500">Chưa có thời khóa biểu nào phù hợp với bộ lọc của bạn.</p>
+      <a routerLink="/wizard" class="mt-6 inline-flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-blue-500 text-white font-bold py-2.5 px-5 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 text-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+          <path d="M10.75 4.75a.75.75 0 00-1.5 0v4.5h-4.5a.75.75 0 000 1.5h4.5v4.5a.75.75 0 001.5 0v-4.5h4.5a.75.75 0 000-1.5h-4.5v-4.5z" />
+        </svg>
+        Tạo TKB đầu tiên
+      </a>
+    </div>
+  }
+
+   <!-- Pagination -->
+  @if (filteredTimetables().length > 0) {
+    <div class="mt-8 p-4 flex items-center justify-between">
+      <p class="text-sm text-slate-600">Đang xem 1 đến {{ filteredTimetables().length }} trong tổng số {{ allTimetables().length }} dòng</p>
+      <div class="flex items-center gap-1">
+        <button class="px-3 py-1 text-sm border border-slate-300 rounded-md hover:bg-slate-100 disabled:opacity-50" disabled>Trước</button>
+        <button class="px-3 py-1 text-sm border border-indigo-600 bg-indigo-600 text-white rounded-md">1</button>
+        <button class="px-3 py-1 text-sm border border-slate-300 rounded-md hover:bg-slate-100">Tiếp</button>
+      </div>
+    </div>
+  }
+</div>

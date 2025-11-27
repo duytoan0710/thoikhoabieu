@@ -1,0 +1,1001 @@
+<div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8 relative">
+  <!-- Back to Home Button -->
+  <a routerLink="/" class="absolute top-2 left-0 flex items-center gap-2 text-sm font-semibold text-indigo-600 hover:text-indigo-800 transition-colors">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+    </svg>
+    Về trang chủ
+  </a>
+
+  <!-- Stepper -->
+  <div class="mb-8 mt-12">
+    <ol class="flex items-center w-full">
+      @for(step of steps; track step.step; let i = $index) {
+        <li 
+          class="flex w-full items-center"
+          [class.after:content-['']]="i < steps.length - 1"
+          [class.after:w-full]="i < steps.length - 1"
+          [class.after:h-1]="i < steps.length - 1"
+          [class.after:border-b]="i < steps.length - 1"
+          [class.after:border-4]="i < steps.length - 1"
+          [class.after:inline-block]="i < steps.length - 1"
+          [class.after:border-slate-200]="currentStep() <= i"
+          [class.after:border-indigo-600]="currentStep() > i">
+          <button (click)="goToStep(step.step)" class="flex flex-col items-center justify-center p-2 rounded-md transition-colors" [class.hover:bg-indigo-50]="currentStep() > step.step">
+             <span class="flex items-center justify-center w-10 h-10 rounded-full shrink-0"
+                  [class.bg-indigo-600]="currentStep() >= step.step"
+                  [class.text-white]="currentStep() >= step.step"
+                  [class.bg-slate-200]="currentStep() < step.step"
+                  [class.text-slate-600]="currentStep() < step.step">
+              @if(currentStep() > step.step) {
+                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                </svg>
+              } @else {
+                {{ step.step }}
+              }
+            </span>
+            <div class="mt-2 text-center">
+              <h3 class="font-medium" [class.text-indigo-600]="currentStep() === step.step">{{ step.title }}</h3>
+              <p class="text-xs text-slate-500">{{ step.description }}</p>
+            </div>
+          </button>
+        </li>
+      }
+    </ol>
+  </div>
+
+  <!-- Step Content -->
+  <div class="bg-white/60 backdrop-blur-lg rounded-xl shadow-xl border border-slate-200/80 p-6 min-h-[600px]">
+    @switch (currentStep()) {
+      @case (1) {
+        <div class="space-y-6">
+          <!-- Step Header -->
+          <div class="pb-5 border-b border-slate-200">
+              <div class="flex items-center gap-4">
+                  <div class="flex-shrink-0 w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center">
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7 text-indigo-600">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.24-.438.613-.438.995s.145.755.438.995l1.003.827c.48.398.665 1.043.26 1.431l-1.296 2.247a1.125 1.125 0 0 1-1.37.49l-1.217-.456c-.355-.133-.75-.072-1.075.124a6.57 6.57 0 0 1-.22.127c-.332.183-.582.495-.645.87l-.213 1.281c-.09.543-.56.94-1.11.94h-2.593c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.063-.374-.313.686-.645.87a6.52 6.52 0 0 1-.22-.127c-.324-.196-.72-.257-1.075-.124l-1.217.456a1.125 1.125 0 0 1-1.37-.49l-1.296-2.247a1.125 1.125 0 0 1 .26-1.431l1.003-.827c.293-.24.438.613-.438.995s-.145-.755-.438-.995l-1.003-.827a1.125 1.125 0 0 1-.26-1.431l1.296-2.247a1.125 1.125 0 0 1 1.37-.49l1.217.456c.355.133.75.072 1.075.124.073-.044.146-.087.22-.127.332-.183.582.495.645.87l.213-1.281Z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                      </svg>
+                  </div>
+                  <div>
+                      <h2 class="text-2xl font-bold text-slate-800">Bước 1: Cài đặt chung</h2>
+                      <p class="mt-1 text-sm text-slate-500">Xác định năm học, học kỳ và các tiết học được áp dụng cho toàn trường.</p>
+                  </div>
+              </div>
+          </div>
+          
+          <!-- Settings Accordions -->
+          <div class="space-y-4">
+              <!-- Timeframe Accordion -->
+              <div class="bg-white/70 backdrop-blur-sm rounded-xl shadow-md border border-slate-200/80 overflow-hidden transition-all duration-300">
+                <button (click)="isTimeframeCollapsed.set(!isTimeframeCollapsed())" class="w-full flex justify-between items-center p-5 text-left hover:bg-slate-50/50 transition-colors">
+                  <h3 class="text-base font-semibold text-slate-800">Khung thời gian áp dụng</h3>
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5 text-slate-500 transition-transform duration-300" [class.rotate-180]="!isTimeframeCollapsed()">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                  </svg>
+                </button>
+                @if(!isTimeframeCollapsed()) {
+                  <div class="px-5 pb-5 border-t border-slate-200/80 pt-4">
+                      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-4">
+                          <div class="lg:col-span-1">
+                              <label for="school-year" class="block text-sm font-semibold text-slate-700">Năm học</label>
+                              <select id="school-year" class="mt-1 block w-full pl-3 pr-10 py-2 text-base bg-white border border-indigo-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-lg shadow-sm transition-colors duration-200">
+                                  <option>2025-2026</option>
+                                  <option>2024-2025</option>
+                              </select>
+                          </div>
+                          <div class="lg:col-span-1">
+                              <label for="semester" class="block text-sm font-semibold text-slate-700">Học kỳ</label>
+                              <select id="semester" class="mt-1 block w-full pl-3 pr-10 py-2 text-base bg-white border border-indigo-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-lg shadow-sm transition-colors duration-200">
+                                  <option>Học kỳ 1</option>
+                                  <option>Học kỳ 2</option>
+                              </select>
+                          </div>
+                      </div>
+                  </div>
+                }
+              </div>
+              
+               <!-- Schedule Grid Accordion -->
+              <div class="bg-white/70 backdrop-blur-sm rounded-xl shadow-md border border-slate-200/80 overflow-hidden transition-all duration-300">
+                <button (click)="isScheduleGridCollapsed.set(!isScheduleGridCollapsed())" class="w-full flex justify-between items-center p-5 text-left hover:bg-slate-50/50 transition-colors">
+                  <h3 class="text-base font-semibold text-slate-800">Lịch học chung toàn trường</h3>
+                   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5 text-slate-500 transition-transform duration-300" [class.rotate-180]="!isScheduleGridCollapsed()">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                  </svg>
+                </button>
+                @if(!isScheduleGridCollapsed()) {
+                  <div class="p-5 border-t border-slate-200/80 pt-4">
+                    <p class="text-sm text-red-600 mb-4">* Nhấp chuột để chọn/bỏ chọn các tiết học áp dụng trong tuần.</p>
+                    <div class="overflow-x-auto rounded-lg border border-slate-200">
+                      <table class="min-w-full text-center text-sm">
+                        <thead class="bg-slate-100">
+                          <tr>
+                            <th class="p-3 font-semibold text-slate-600 w-1/12">Buổi</th>
+                            <th class="p-3 font-semibold text-slate-600 w-1/12">Tiết</th>
+                            @for(day of daysOfWeek; track day) {
+                              <th class="p-3 font-semibold text-slate-600">{{day}}</th>
+                            }
+                          </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white">
+                          @for(period of periods; track period; let pIndex = $index) {
+                            <tr>
+                              @if(pIndex === 0) {
+                                <td class="p-3 font-semibold text-slate-700 align-middle bg-slate-50" [attr.rowspan]="5">Sáng</td>
+                              }
+                              @if(pIndex === 5) {
+                                <td class="p-3 font-semibold text-slate-700 align-middle bg-slate-50" [attr.rowspan]="5">Chiều</td>
+                              }
+                              <td class="p-3 font-medium text-slate-800 bg-slate-50">{{period}}</td>
+                              @for(day of scheduleGrid(); track day; let dIndex = $index) {
+                                <td 
+                                  (click)="togglePeriod(dIndex, pIndex)"
+                                  class="p-3 cursor-pointer transition-colors hover:bg-slate-100"
+                                  [class.bg-green-100]="day[pIndex].active"
+                                  [class.hover:bg-green-200]="day[pIndex].active">
+                                  @if(day[pIndex].active) {
+                                    <svg class="w-5 h-5 mx-auto text-green-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor">
+                                      <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                                    </svg>
+                                  }
+                                </td>
+                              }
+                            </tr>
+                          }
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                }
+              </div>
+
+            <!-- Decomposition Accordion -->
+            <div class="bg-white/70 backdrop-blur-sm rounded-xl shadow-md border border-slate-200/80 overflow-hidden transition-all duration-300">
+                <button (click)="isDecompositionCollapsed.set(!isDecompositionCollapsed())" class="w-full flex justify-between items-center p-5 text-left hover:bg-slate-50/50 transition-colors">
+                    <h3 class="text-base font-semibold text-slate-800">Phân rã số tiết học</h3>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5 text-slate-500 transition-transform duration-300" [class.rotate-180]="!isDecompositionCollapsed()">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                    </svg>
+                </button>
+                @if(!isDecompositionCollapsed()) {
+                <div class="p-5 border-t border-slate-200/80 pt-4">
+                    <div class="bg-blue-50 border border-blue-200 text-blue-800 text-sm rounded-lg p-4 mb-6 flex items-start gap-3">
+                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 flex-shrink-0 mt-0.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />
+                         </svg>
+                         <p>Thiết lập cách hệ thống tự động chia các môn học có số tiết lớn (ví dụ: 3 tiết/tuần) thành các buổi học nhỏ hơn (ví dụ: một buổi 2 tiết và một buổi 1 tiết). Điều này giúp phân bổ các môn học linh hoạt hơn trong tuần.</p>
+                    </div>
+                    <h4 class="text-base font-semibold text-slate-700 mb-4">Tự động phân rã số tiết</h4>
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 items-end">
+                        @for(num of decompositionNumbers; track num) {
+                            <div class="flex items-center gap-2">
+                                <label class="font-semibold text-slate-800 whitespace-nowrap">{{num}} =</label>
+                                <input type="text" 
+                                       [value]="decompositionData()[num]" 
+                                       (change)="updateDecomposition(num, $any($event.target).value)"
+                                       class="w-full text-sm border border-slate-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 transition-all duration-200 p-2 text-center" />
+                            </div>
+                        }
+                        <button class="bg-teal-500 hover:bg-teal-600 text-white font-bold py-2 px-4 rounded-lg transition-colors h-fit">Áp dụng</button>
+                    </div>
+                </div>
+                }
+            </div>
+          </div>
+        </div>
+      }
+      @case (2) {
+         <div class="space-y-6">
+           <!-- Step Header -->
+          <div class="pb-5 border-b border-slate-200">
+              <div class="flex items-center gap-4">
+                  <div class="flex-shrink-0 w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center">
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7 text-indigo-600">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m-7.512 2.72a9.094 9.094 0 0 1 3.741-.479 3 3 0 0 1-4.682-2.72M12 18.72v-5.25A2.25 2.25 0 0 1 14.25 11.25h1.5A2.25 2.25 0 0 1 18 13.5v5.25M12 18.72a9.094 9.094 0 0 0-3.742-.479 3 3 0 0 0-4.682 2.72M12 18.72V13.5A2.25 2.25 0 0 0 9.75 11.25h-1.5A2.25 2.25 0 0 0 6 13.5v5.25m0 0a9.094 9.094 0 0 0 9 0m-9 0a9.094 9.094 0 0 1-3.742-.479 3 3 0 0 1 4.682 2.72M12 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm-9 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                      </svg>
+                  </div>
+                  <div>
+                      <h2 class="text-2xl font-bold text-slate-800">Bước 2: Ràng buộc của Giáo viên</h2>
+                      <p class="mt-1 text-sm text-slate-500">Thiết lập các ràng buộc chung và tùy chỉnh cho các trường hợp đặc biệt.</p>
+                  </div>
+              </div>
+          </div>
+
+          <!-- Tab buttons -->
+          <div class="p-1.5 bg-slate-200/60 rounded-xl flex items-center gap-2 shadow-inner">
+            <button 
+              (click)="teacherConstraintMode.set('bulk')"
+              class="w-full py-2 px-4 rounded-lg text-sm font-semibold transition-all duration-300"
+              [class.bg-gradient-to-r]="teacherConstraintMode() === 'bulk'"
+              [class.from-indigo-600]="teacherConstraintMode() === 'bulk'"
+              [class.to-blue-500]="teacherConstraintMode() === 'bulk'"
+              [class.text-white]="teacherConstraintMode() === 'bulk'"
+              [class.shadow-lg]="teacherConstraintMode() === 'bulk'"
+              [class.text-slate-600]="teacherConstraintMode() !== 'bulk'"
+              [class.hover:bg-white/60]="teacherConstraintMode() !== 'bulk'">
+              Ràng buộc hàng loạt (Mặc định)
+            </button>
+            <button 
+              (click)="teacherConstraintMode.set('individual')"
+              class="w-full py-2 px-4 rounded-lg text-sm font-semibold transition-all duration-300"
+              [class.bg-gradient-to-r]="teacherConstraintMode() === 'individual'"
+              [class.from-indigo-600]="teacherConstraintMode() === 'individual'"
+              [class.to-blue-500]="teacherConstraintMode() === 'individual'"
+              [class.text-white]="teacherConstraintMode() === 'individual'"
+              [class.shadow-lg]="teacherConstraintMode() === 'individual'"
+              [class.text-slate-600]="teacherConstraintMode() !== 'individual'"
+              [class.hover:bg-white/60]="teacherConstraintMode() !== 'individual'">
+              Ràng buộc cho từng giáo viên (Ngoại lệ)
+            </button>
+          </div>
+
+          <!-- Content based on tab -->
+          @if(teacherConstraintMode() === 'bulk') {
+            <div class="mt-6 space-y-6">
+                <div class="bg-red-50 border border-red-200 text-red-800 text-sm rounded-lg p-4 flex items-start gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 flex-shrink-0 mt-0.5 text-red-500">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />
+                    </svg>
+                    <p><b class="font-semibold text-red-800">Lưu ý:</b> Các thiết lập tại đây sẽ được áp dụng cho <b>tất cả giáo viên</b> làm mặc định. Bạn có thể thiết lập các trường hợp ngoại lệ ở tab "Ràng buộc cho từng giáo viên".</p>
+                </div>
+                
+                <!-- Bulk Constraints Accordion -->
+                <div class="bg-white/70 backdrop-blur-sm rounded-xl shadow-md border border-slate-200/80 overflow-hidden transition-all duration-300">
+                    <button (click)="isBulkConstraintsCollapsed.set(!isBulkConstraintsCollapsed())" class="w-full flex justify-between items-center p-5 text-left hover:bg-slate-50/50 transition-colors">
+                        <h3 class="text-base font-semibold text-slate-800">Ràng buộc số tiết chung</h3>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5 text-slate-500 transition-transform duration-300" [class.rotate-180]="!isBulkConstraintsCollapsed()">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                        </svg>
+                    </button>
+                     @if(!isBulkConstraintsCollapsed()) {
+                        <div class="p-5 border-t border-slate-200/80 pt-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5">
+                                <div>
+                                    <label class="block text-sm font-semibold text-slate-700">Số tiết tối đa/ngày</label>
+                                    <p class="text-xs text-red-600 mt-0.5">Giới hạn số tiết một giáo viên có thể dạy trong một ngày.</p>
+                                    <input type="number" [value]="bulkTeacherConstraint().maxPeriodsPerDay" (change)="updateBulkConstraint('maxPeriodsPerDay', $any($event.target).value)"
+                                        class="mt-1.5 block w-full py-2 px-3 text-sm border-slate-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 transition-all duration-200" />
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-slate-700">Số tiết liên tục tối đa</label>
+                                     <p class="text-xs text-red-600 mt-0.5">Quy định số tiết tối đa có thể xếp liền nhau mà không có tiết nghỉ.</p>
+                                    <input type="number" [value]="bulkTeacherConstraint().maxConsecutivePeriods" (change)="updateBulkConstraint('maxConsecutivePeriods', $any($event.target).value)"
+                                        class="mt-1.5 block w-full py-2 px-3 text-sm border-slate-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 transition-all duration-200" />
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-slate-700">Số tiết nghỉ xen kẽ tối đa trong ngày</label>
+                                     <p class="text-xs text-red-600 mt-0.5">Giới hạn tổng số tiết trống giữa các buổi dạy để giáo viên không phải chờ đợi quá lâu.</p>
+                                    <input type="number" [value]="bulkTeacherConstraint().restPeriodsBetween" (change)="updateBulkConstraint('restPeriodsBetween', $any($event.target).value)"
+                                        class="mt-1.5 block w-full py-2 px-3 text-sm border-slate-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 transition-all duration-200" />
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-slate-700">Số ngày nghỉ trong tuần</label>
+                                     <p class="text-xs text-red-600 mt-0.5">Số ngày nghỉ tối thiểu mà mỗi giáo viên có trong một tuần.</p>
+                                    <input type="number" [value]="bulkTeacherConstraint().offDaysPerWeek" (change)="updateBulkConstraint('offDaysPerWeek', $any($event.target).value)"
+                                        class="mt-1.5 block w-full py-2 px-3 text-sm border-slate-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 transition-all duration-200" />
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <!-- Bulk Availability Accordion -->
+                <div class="bg-white/70 backdrop-blur-sm rounded-xl shadow-md border border-slate-200/80 overflow-hidden transition-all duration-300">
+                    <button (click)="isBulkAvailabilityCollapsed.set(!isBulkAvailabilityCollapsed())" class="w-full flex justify-between items-center p-5 text-left hover:bg-slate-50/50 transition-colors">
+                        <h3 class="text-base font-semibold text-slate-800">Lịch bận chung toàn trường</h3>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5 text-slate-500 transition-transform duration-300" [class.rotate-180]="!isBulkAvailabilityCollapsed()">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                        </svg>
+                    </button>
+                    @if(!isBulkAvailabilityCollapsed()) {
+                    <div class="p-5 border-t border-slate-200/80 pt-4">
+                        <p class="text-sm text-red-600 mb-4">* Nhấp vào một ô để đánh dấu tiết bận và thêm ghi chú (ví dụ: giờ chào cờ, họp hội đồng).</p>
+                        <div class="overflow-x-auto rounded-lg border border-slate-200">
+                           <table class="min-w-full text-center text-sm">
+                               <thead class="bg-slate-100">
+                                   <tr>
+                                       <th class="p-3 font-semibold text-slate-600 w-16">Tiết</th>
+                                       @for(day of daysOfWeek; track day) {
+                                           <th class="p-3 font-semibold text-slate-600">{{day}}</th>
+                                       }
+                                   </tr>
+                               </thead>
+                               <tbody class="divide-y divide-x divide-slate-200 bg-white">
+                                   @for(period of periods; track period; let pIndex = $index) {
+                                       <tr>
+                                           <td class="p-3 font-medium text-slate-800 bg-slate-50">{{period}}</td>
+                                           @for(day of daysOfWeek; track day; let dIndex = $index) {
+                                               <td 
+                                                 (click)="startEditing(pIndex, dIndex)" 
+                                                 class="p-2 cursor-pointer h-14"
+                                                 [class.bg-red-100]="bulkTeacherConstraint().availability[pIndex][dIndex]"
+                                                 [class.hover:bg-slate-100]="!bulkTeacherConstraint().availability[pIndex][dIndex]">
+                                                  @if (editingCell()?.period === pIndex && editingCell()?.day === dIndex) {
+                                                    <input #noteInput
+                                                        type="text"
+                                                        [value]="bulkAvailabilityNotes()[pIndex][dIndex]"
+                                                        (blur)="saveNote(pIndex, dIndex, noteInput.value)"
+                                                        (keydown.enter)="saveNote(pIndex, dIndex, noteInput.value)"
+                                                        (keydown.escape)="cancelEditing()"
+                                                        class="w-full h-full text-center bg-white border-2 border-indigo-500 rounded-md focus:outline-none"
+                                                        autofocus />
+                                                  } @else {
+                                                    @if (bulkTeacherConstraint().availability[pIndex][dIndex]) {
+                                                        <span class="text-red-700 font-semibold text-xs break-words">
+                                                            {{ bulkAvailabilityNotes()[pIndex][dIndex] || 'X' }}
+                                                        </span>
+                                                    }
+                                                  }
+                                               </td>
+                                           }
+                                       </tr>
+                                   }
+                               </tbody>
+                           </table>
+                       </div>
+                    </div>
+                    }
+                </div>
+            </div>
+          } @else { <!-- Individual Mode -->
+            <div class="mt-6 flex gap-6">
+                <!-- Teacher List -->
+                <div class="w-1/4">
+                    <h3 class="text-base font-semibold text-slate-800 mb-3">Chọn giáo viên</h3>
+                    <div class="bg-white/80 rounded-lg border border-slate-200/80 max-h-[500px] overflow-y-auto">
+                        <ul class="divide-y divide-slate-200/80">
+                             @for(teacher of teachers(); track teacher.id) {
+                                <li>
+                                    <button 
+                                        (click)="selectTeacher(teacher)"
+                                        class="w-full text-left p-3 text-sm transition-colors duration-200"
+                                        [class.bg-indigo-600]="selectedTeacher()?.id === teacher.id"
+                                        [class.text-white]="selectedTeacher()?.id === teacher.id"
+                                        [class.hover:bg-slate-100]="selectedTeacher()?.id !== teacher.id">
+                                        <div class="flex justify-between items-center">
+                                            <span class="font-medium">{{teacher.name}}</span>
+                                            @if (teacherConstraints()[teacher.id]) {
+                                                <span class="text-xs font-semibold px-2 py-0.5 rounded-full"
+                                                [class.bg-indigo-100]="selectedTeacher()?.id === teacher.id"
+                                                [class.text-indigo-800]="selectedTeacher()?.id === teacher.id"
+                                                [class.bg-slate-200]="selectedTeacher()?.id !== teacher.id"
+                                                [class.text-slate-700]="selectedTeacher()?.id !== teacher.id"
+                                                >Có ngoại lệ</span>
+                                            }
+                                        </div>
+                                    </button>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Teacher-specific constraints -->
+                <div class="w-3/4">
+                     @if (selectedTeacher(); as teacher) {
+                        <div class="space-y-6">
+                            <!-- Individual Constraints Accordion -->
+                            <div class="bg-white/70 backdrop-blur-sm rounded-xl shadow-md border border-slate-200/80 overflow-hidden transition-all duration-300">
+                                <button (click)="isIndividualConstraintsCollapsed.set(!isIndividualConstraintsCollapsed())" class="w-full flex justify-between items-center p-5 text-left hover:bg-slate-50/50 transition-colors">
+                                    <h3 class="text-base font-semibold text-slate-800">Ràng buộc số tiết cho {{ teacher.name }}</h3>
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5 text-slate-500 transition-transform duration-300" [class.rotate-180]="!isIndividualConstraintsCollapsed()">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                                    </svg>
+                                </button>
+                                @if(!isIndividualConstraintsCollapsed()) {
+                                <div class="p-5 border-t border-slate-200/80 pt-4">
+                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5">
+                                        <div>
+                                            <label class="block text-sm font-semibold text-slate-700">Số tiết tối đa/ngày</label>
+                                            <input type="number" 
+                                                [placeholder]="'Mặc định: ' + bulkTeacherConstraint().maxPeriodsPerDay" 
+                                                [value]="teacherConstraints()[teacher.id]?.maxPeriodsPerDay ?? ''" 
+                                                (change)="updateIndividualConstraint('maxPeriodsPerDay', $any($event.target).value)"
+                                                class="mt-1 block w-full py-2 px-3 text-sm border-slate-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 transition-all duration-200" />
+                                        </div>
+                                         <div>
+                                            <label class="block text-sm font-semibold text-slate-700">Số tiết liên tục tối đa</label>
+                                            <input type="number" 
+                                                [placeholder]="'Mặc định: ' + bulkTeacherConstraint().maxConsecutivePeriods"
+                                                [value]="teacherConstraints()[teacher.id]?.maxConsecutivePeriods ?? ''"
+                                                (change)="updateIndividualConstraint('maxConsecutivePeriods', $any($event.target).value)"
+                                                class="mt-1 block w-full py-2 px-3 text-sm border-slate-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 transition-all duration-200" />
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-semibold text-slate-700">Số tiết nghỉ xen kẽ tối đa trong ngày</label>
+                                            <input type="number" 
+                                                [placeholder]="'Mặc định: ' + bulkTeacherConstraint().restPeriodsBetween"
+                                                [value]="teacherConstraints()[teacher.id]?.restPeriodsBetween ?? ''"
+                                                (change)="updateIndividualConstraint('restPeriodsBetween', $any($event.target).value)"
+                                                class="mt-1 block w-full py-2 px-3 text-sm border-slate-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 transition-all duration-200" />
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-semibold text-slate-700">Số ngày nghỉ trong tuần</label>
+                                            <input type="number" 
+                                                [placeholder]="'Mặc định: ' + bulkTeacherConstraint().offDaysPerWeek"
+                                                [value]="teacherConstraints()[teacher.id]?.offDaysPerWeek ?? ''"
+                                                (change)="updateIndividualConstraint('offDaysPerWeek', $any($event.target).value)"
+                                                class="mt-1 block w-full py-2 px-3 text-sm border-slate-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 transition-all duration-200" />
+                                        </div>
+                                    </div>
+                                </div>
+                                }
+                            </div>
+                            <!-- Individual Availability Accordion -->
+                            <div class="bg-white/70 backdrop-blur-sm rounded-xl shadow-md border border-slate-200/80 overflow-hidden transition-all duration-300">
+                                <button (click)="isIndividualAvailabilityCollapsed.set(!isIndividualAvailabilityCollapsed())" class="w-full flex justify-between items-center p-5 text-left hover:bg-slate-50/50 transition-colors">
+                                    <h3 class="text-base font-semibold text-slate-800">Lịch bận riêng cho {{ teacher.name }}</h3>
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5 text-slate-500 transition-transform duration-300" [class.rotate-180]="!isIndividualAvailabilityCollapsed()">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                                    </svg>
+                                </button>
+                                @if(!isIndividualAvailabilityCollapsed()) {
+                                <div class="p-5 border-t border-slate-200/80 pt-4">
+                                     <p class="text-sm text-red-600 mb-4">* Các tiết bận chung (màu xám) không thể thay đổi. Nhấp để thay đổi các tiết rảnh còn lại.</p>
+                                     <div class="overflow-x-auto rounded-lg border border-slate-200">
+                                         <table class="min-w-full text-center text-sm">
+                                             <thead class="bg-slate-100">
+                                                 <tr>
+                                                     <th class="p-3 font-semibold text-slate-600 w-16">Tiết</th>
+                                                     @for(day of daysOfWeek; track day) {
+                                                         <th class="p-3 font-semibold text-slate-600">{{day}}</th>
+                                                     }
+                                                 </tr>
+                                             </thead>
+                                             <tbody class="divide-y divide-x divide-slate-200 bg-white">
+                                                 @for(period of periods; track period; let pIndex = $index) {
+                                                     <tr>
+                                                         <td class="p-3 font-medium text-slate-800 bg-slate-50">{{period}}</td>
+                                                         @for(day of daysOfWeek; track day; let dIndex = $index) {
+                                                            @if (bulkTeacherConstraint().availability[pIndex][dIndex]) {
+                                                                <td class="p-2 h-12 bg-slate-200/70 cursor-not-allowed" title="{{ bulkAvailabilityNotes()[pIndex][dIndex] || 'Bận chung' }}">
+                                                                    <div class="flex items-center justify-center gap-1.5 text-slate-500">
+                                                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path fill-rule="evenodd" d="M10 1a4.5 4.5 0 0 0-4.5 4.5V9H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-.5V5.5A4.5 4.5 0 0 0 10 1Zm3 8V5.5a3 3 0 1 0-6 0V9h6Z" clip-rule="evenodd" /></svg>
+                                                                        <span class="text-xs font-semibold">{{ bulkAvailabilityNotes()[pIndex][dIndex] || '' }}</span>
+                                                                    </div>
+                                                                </td>
+                                                            } @else {
+                                                                <td (click)="toggleIndividualTeacherAvailability(pIndex, dIndex)"
+                                                                    class="p-2 h-12 cursor-pointer transition-colors"
+                                                                    [class.bg-red-100]="teacherConstraints()[teacher.id]?.availability?.[pIndex][dIndex]"
+                                                                    [class.hover:bg-slate-100]="!teacherConstraints()[teacher.id]?.availability?.[pIndex][dIndex]">
+                                                                     @if (teacherConstraints()[teacher.id]?.availability?.[pIndex][dIndex]) {
+                                                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5 mx-auto text-red-600"><path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z" /></svg>
+                                                                    }
+                                                                </td>
+                                                            }
+                                                         }
+                                                     </tr>
+                                                 }
+                                             </tbody>
+                                         </table>
+                                     </div>
+                                </div>
+                                }
+                            </div>
+                        </div>
+                    } @else {
+                        <div class="flex items-center justify-center h-[500px] bg-slate-50 rounded-lg border-2 border-dashed border-slate-200">
+                            <div class="text-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-12 h-12 mx-auto text-slate-400">
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.042 21.672 13.684 16.6m0 0-2.51 2.225.569-2.225-2.51-2.225.569 2.225-2.51 2.225.569-2.225-2.51 2.225.569-2.225-2.51 2.225.569-2.225-2.51 2.225.569-2.225L9 2.328M15.042 21.672 12 21M9 2.328 12 3m3.042 18.672-3.042-2.672m3.042-18.672-3.042 2.672m6.084 13.328-3.042-2.672m3.042 2.672-3.042-2.672m3.042 2.672-3.042-2.672m3.042 2.672-3.042-2.672" />
+                                </svg>
+                                <p class="mt-4 text-sm font-semibold text-slate-600">Chọn một giáo viên từ danh sách</p>
+                                <p class="text-sm text-slate-500">để xem và chỉnh sửa ràng buộc riêng.</p>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+          }
+         </div>
+      }
+      @case(3) {
+        <div>
+          <!-- Step Header -->
+          <div class="pb-5 border-b border-slate-200">
+              <div class="flex items-center gap-4">
+                  <div class="flex-shrink-0 w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center">
+                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7 text-indigo-600">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75" />
+                    </svg>
+                  </div>
+                  <div>
+                      <h2 class="text-2xl font-bold text-slate-800">Bước 3: Ràng buộc Nâng cao</h2>
+                      <p class="mt-1 text-sm text-slate-500">Thiết lập các ràng buộc đặc thù về môn học, phòng học và các tiết cố định.</p>
+                  </div>
+              </div>
+          </div>
+          <div class="mt-6 space-y-4">
+               <!-- Accordion: Custom Subjects -->
+              <div class="bg-white/70 backdrop-blur-sm rounded-xl shadow-md border border-slate-200/80 overflow-hidden transition-all duration-300">
+                  <button (click)="isCustomSubjectsCollapsed.set(!isCustomSubjectsCollapsed())" class="w-full flex justify-between items-center p-5 text-left hover:bg-slate-50/50 transition-colors">
+                      <h3 class="text-base font-semibold text-slate-800">Quản lý Môn học tùy chỉnh</h3>
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5 text-slate-500 transition-transform duration-300" [class.rotate-180]="!isCustomSubjectsCollapsed()">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                      </svg>
+                  </button>
+                  @if(!isCustomSubjectsCollapsed()) {
+                  <div class="p-5 border-t border-slate-200/80 pt-4">
+                      <div class="bg-blue-50 border border-blue-200 text-blue-800 text-sm rounded-lg p-4 mb-6 flex items-start gap-3">
+                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 flex-shrink-0 mt-0.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />
+                         </svg>
+                         <p>Chức năng này hỗ trợ nhà trường thêm các môn học riêng biệt của nhà trường vào thời khóa biểu. Ví dụ Giáo dục STEM.</p>
+                      </div>
+                      <div class="flex justify-end mb-4">
+                          <button (click)="openCustomSubjectModal()" class="bg-indigo-600 text-white font-semibold py-2 px-4 rounded-md hover:bg-indigo-700 transition-colors text-sm flex items-center gap-2">
+                              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5"><path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z" /></svg>
+                              Thêm môn học
+                          </button>
+                      </div>
+                      <div class="overflow-x-auto rounded-lg border border-slate-200">
+                          <table class="min-w-full text-sm">
+                              <thead class="bg-slate-100">
+                                  <tr>
+                                      <th class="p-3 font-semibold text-slate-600 text-left">STT</th>
+                                      <th class="p-3 font-semibold text-slate-600 text-left">Tên môn học</th>
+                                      <th class="p-3 font-semibold text-slate-600 text-left">Tên viết tắt</th>
+                                      <th class="p-3 font-semibold text-slate-600 text-center">Hành động</th>
+                                  </tr>
+                              </thead>
+                              <tbody class="divide-y divide-slate-200 bg-white">
+                                @if(customSubjects().length === 0) {
+                                  <tr><td colspan="4" class="text-center p-6 text-slate-500">Chưa có môn học tùy chỉnh nào.</td></tr>
+                                } @else {
+                                  @for(subject of customSubjects(); track subject.id; let i = $index) {
+                                      <tr class="hover:bg-slate-50/70">
+                                          <td class="p-3 text-slate-500">{{ i + 1 }}</td>
+                                          <td class="p-3 font-medium text-slate-800">{{ subject.name }}</td>
+                                          <td class="p-3 text-slate-500">{{ subject.abbreviation }}</td>
+                                          <td class="p-3 text-center">
+                                              <div class="flex items-center justify-center gap-2">
+                                                  <button (click)="openCustomSubjectModal(subject)" class="p-1.5 text-slate-500 hover:text-indigo-600 hover:bg-indigo-100 rounded-md transition">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5"><path d="m2.695 14.762-1.262 3.155a.5.5 0 0 0 .65.65l3.155-1.262a4 4 0 0 0 1.343-.886L17.5 5.501a2.121 2.121 0 0 0-3-3L3.58 13.42a4 4 0 0 0-.886 1.343Z" /></svg>
+                                                  </button>
+                                                  <button (click)="deleteCustomSubject(subject.id)" class="p-1.5 text-slate-500 hover:text-red-600 hover:bg-red-100 rounded-md transition">
+                                                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5"><path fill-rule="evenodd" d="M8.75 1A2.75 2.75 0 0 0 6 3.75v.443c-.795.077-1.58.22-2.365.468a.75.75 0 1 0 .23 1.482l.149-.022.841 10.518A2.75 2.75 0 0 0 7.596 19h4.807a2.75 2.75 0 0 0 2.742-2.53l.841-10.52.149.023a.75.75 0 0 0 .23-1.482A41.03 41.03 0 0 0 14 4.193v-.443A2.75 2.75 0 0 0 11.25 1h-2.5ZM10 4c.84 0 1.673.025 2.5.075V3.75c0-.69-.56-1.25-1.25-1.25h-2.5c-.69 0-1.25.56-1.25 1.25v.325C8.327 4.025 9.16 4 10 4ZM8.58 7.72a.75.75 0 0 0-1.5.06l.3 7.5a.75.75 0 1 0 1.5-.06l-.3-7.5Zm4.34.06a.75.75 0 1 0-1.5-.06l-.3 7.5a.75.75 0 1 0 1.5.06l.3-7.5Z" clip-rule="evenodd" /></svg>
+                                                  </button>
+                                              </div>
+                                          </td>
+                                      </tr>
+                                  }
+                                }
+                              </tbody>
+                          </table>
+                      </div>
+                  </div>
+                  }
+              </div>
+
+              <!-- Accordion: Fixed Periods -->
+              <div class="bg-white/70 backdrop-blur-sm rounded-xl shadow-md border border-slate-200/80 overflow-hidden transition-all duration-300">
+                  <button (click)="isFixedPeriodsCollapsed.set(!isFixedPeriodsCollapsed())" class="w-full flex justify-between items-center p-5 text-left hover:bg-slate-50/50 transition-colors">
+                      <h3 class="text-base font-semibold text-slate-800">Thiết lập tiết học cố định cho khối hoặc lớp</h3>
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5 text-slate-500 transition-transform duration-300" [class.rotate-180]="!isFixedPeriodsCollapsed()">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                      </svg>
+                  </button>
+                  @if(!isFixedPeriodsCollapsed()) {
+                  <div class="p-5 border-t border-slate-200/80 pt-4">
+                       <div class="bg-blue-50 border border-blue-200 text-blue-800 text-sm rounded-lg p-4 mb-6 flex items-start gap-3">
+                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 flex-shrink-0 mt-0.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />
+                         </svg>
+                         <p>Chỗ này giúp thiết lập các tiết học đặc thù của nhà trường. Ví dụ, ứng dụng STEM, khóa học năng khiếu....Chỉ có tại trường mình, và không nằm trong quy định.</p>
+                      </div>
+
+                      <div class="flex gap-6">
+                        <div class="w-1/4">
+                          <h3 class="text-base font-semibold text-slate-800 mb-3">Chọn phạm vi</h3>
+                          <div class="bg-white/80 rounded-lg border border-slate-200/80 max-h-[500px] overflow-y-auto p-2">
+                             <ul>
+                                @for(grade of grades(); track grade.gradeNumber) {
+                                  <li class="my-1">
+                                    <button (click)="selectScopeForFixed({ type: 'grade', id: 'g' + grade.gradeNumber, name: grade.name, classes: grade.classes })"
+                                      class="w-full text-left p-2.5 text-sm font-bold uppercase rounded-lg transition-all duration-300"
+                                      [class.bg-gradient-to-r]="selectedScopeForFixed()?.type === 'grade' && selectedScopeForFixed()?.id === 'g' + grade.gradeNumber"
+                                      [class.from-indigo-600]="selectedScopeForFixed()?.type === 'grade' && selectedScopeForFixed()?.id === 'g' + grade.gradeNumber"
+                                      [class.to-blue-500]="selectedScopeForFixed()?.type === 'grade' && selectedScopeForFixed()?.id === 'g' + grade.gradeNumber"
+                                      [class.text-white]="selectedScopeForFixed()?.type === 'grade' && selectedScopeForFixed()?.id === 'g' + grade.gradeNumber"
+                                      [class.shadow-lg]="selectedScopeForFixed()?.type === 'grade' && selectedScopeForFixed()?.id === 'g' + grade.gradeNumber"
+                                      [class.bg-gradient-to-r]="!(selectedScopeForFixed()?.type === 'grade' && selectedScopeForFixed()?.id === 'g' + grade.gradeNumber)"
+                                      [class.from-green-500]="!(selectedScopeForFixed()?.type === 'grade' && selectedScopeForFixed()?.id === 'g' + grade.gradeNumber)"
+                                      [class.to-teal-400]="!(selectedScopeForFixed()?.type === 'grade' && selectedScopeForFixed()?.id === 'g' + grade.gradeNumber)"
+                                      [class.text-white]="!(selectedScopeForFixed()?.type === 'grade' && selectedScopeForFixed()?.id === 'g' + grade.gradeNumber)"
+                                      [class.hover:from-green-600]="!(selectedScopeForFixed()?.type === 'grade' && selectedScopeForFixed()?.id === 'g' + grade.gradeNumber)"
+                                      [class.hover:to-teal-500]="!(selectedScopeForFixed()?.type === 'grade' && selectedScopeForFixed()?.id === 'g' + grade.gradeNumber)"
+                                    >
+                                      {{ grade.name }}
+                                    </button>
+                                     <ul class="pl-4 mt-1">
+                                          @for(cls of grade.classes; track cls.id) {
+                                            <li>
+                                              <button (click)="selectScopeForFixed({ type: 'class', id: cls.id, name: cls.name })"
+                                                class="w-full text-left p-2 text-sm rounded-md transition-colors my-0.5"
+                                                [class.bg-indigo-600]="selectedScopeForFixed()?.type === 'class' && selectedScopeForFixed()?.id === cls.id"
+                                                [class.text-white]="selectedScopeForFixed()?.type === 'class' && selectedScopeForFixed()?.id === cls.id"
+                                                [class.font-semibold]="selectedScopeForFixed()?.type === 'class' && selectedScopeForFixed()?.id === cls.id"
+                                                [class.hover:bg-slate-100]="!(selectedScopeForFixed()?.type === 'class' && selectedScopeForFixed()?.id === cls.id)"
+                                                [class.text-slate-700]="!(selectedScopeForFixed()?.type === 'class' && selectedScopeForFixed()?.id === cls.id)"
+                                                >
+                                                  {{ cls.name }}
+                                              </button>
+                                            </li>
+                                          }
+                                      </ul>
+                                  </li>
+                                }
+                              </ul>
+                          </div>
+                        </div>
+                        <div class="w-3/4">
+                           <div class="overflow-x-auto rounded-lg border border-slate-200">
+                                <table class="min-w-full text-center text-sm">
+                                    <thead class="bg-slate-100">
+                                        <tr>
+                                            <th class="p-3 font-semibold text-slate-600 w-16">Tiết</th>
+                                            @for(day of daysOfWeek; track day) {
+                                                <th class="p-3 font-semibold text-slate-600">{{day}}</th>
+                                            }
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-x divide-slate-200 bg-white">
+                                        @for(period of periods; track period; let pIndex = $index) {
+                                            <tr>
+                                                <td class="p-3 font-medium text-slate-800 bg-slate-50">{{period}}</td>
+                                                @for(day of daysOfWeek; track day; let dIndex = $index) {
+                                                    @if(getFixedPeriodDisplay(dIndex, pIndex); as fixedPeriod) {
+                                                        <td (click)="openFixedPeriodModal(dIndex, pIndex)"
+                                                            class="p-2 cursor-pointer h-14 bg-teal-100 hover:bg-teal-200 transition-colors">
+                                                            <div class="font-bold text-teal-800">{{ fixedPeriod.subject }}</div>
+                                                            <div class="text-xs text-teal-600">{{ fixedPeriod.teacher }}</div>
+                                                        </td>
+                                                    } @else {
+                                                        <td (click)="openFixedPeriodModal(dIndex, pIndex)"
+                                                            class="p-2 cursor-pointer h-14 hover:bg-slate-100 transition-colors text-slate-400">
+                                                            +
+                                                        </td>
+                                                    }
+                                                }
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                      </div>
+                  </div>
+                  }
+              </div>
+
+               <!-- Accordion: Consecutive Heavy Subjects -->
+                <div class="bg-white/70 backdrop-blur-sm rounded-xl shadow-md border border-slate-200/80 overflow-hidden transition-all duration-300">
+                    <button (click)="isConsecutiveSubjectsCollapsed.set(!isConsecutiveSubjectsCollapsed())" class="w-full flex justify-between items-center p-5 text-left hover:bg-slate-50/50 transition-colors">
+                        <h3 class="text-base font-semibold text-slate-800">Hạn chế môn học nặng liên tiếp</h3>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5 text-slate-500 transition-transform duration-300" [class.rotate-180]="!isConsecutiveSubjectsCollapsed()">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                        </svg>
+                    </button>
+                    @if(!isConsecutiveSubjectsCollapsed()) {
+                    <div class="p-5 border-t border-slate-200/80 pt-4 space-y-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">Chọn môn hạn chế 2 ngày liên tiếp</label>
+                            <select multiple class="w-full border-slate-300 rounded-lg shadow-sm" [value]="consecutiveHeavySubjects()">
+                                @for (subject of allSubjects(); track subject.id) {
+                                    <option [value]="subject.id">{{ subject.name }}</option>
+                                }
+                            </select>
+                        </div>
+                        <div>
+                             <div class="flex justify-between items-center mb-2">
+                                <h4 class="text-sm font-semibold text-slate-700">Danh sách nhóm môn hạn chế học cùng một ngày</h4>
+                                <button (click)="addSameDayHeavyGroup()" class="bg-indigo-50 text-indigo-700 font-semibold py-1.5 px-3 rounded-md hover:bg-indigo-100 transition-colors text-xs flex items-center gap-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="w-4 h-4"><path d="M8.75 3.75a.75.75 0 0 0-1.5 0v3.5h-3.5a.75.75 0 0 0 0 1.5h3.5v3.5a.75.75 0 0 0 1.5 0v-3.5h3.5a.75.75 0 0 0 0-1.5h-3.5v-3.5Z" /></svg>
+                                    Thêm dòng
+                                </button>
+                            </div>
+                             <div class="overflow-x-auto rounded-lg border border-slate-200">
+                                <table class="min-w-full text-sm">
+                                    <thead class="bg-slate-100">
+                                        <tr>
+                                            <th class="p-3 font-semibold text-slate-600 text-left w-16">STT</th>
+                                            <th class="p-3 font-semibold text-slate-600 text-left">Môn học</th>
+                                            <th class="p-3 font-semibold text-slate-600 text-center w-16"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-200 bg-white">
+                                        @for (group of sameDayHeavySubjectGroups(); track group.id; let i = $index) {
+                                            <tr class="hover:bg-slate-50/70">
+                                                <td class="p-2 text-slate-500 text-center">{{ i + 1 }}</td>
+                                                <td class="p-2 relative">
+                                                    <button (click)="toggleSameDayHeavyGroupDropdown(group.id)" class="w-full text-left p-2 border rounded-md border-slate-300">
+                                                        {{ getSubjectNames(group.subjects) }}
+                                                    </button>
+                                                    @if (group.isOpen) {
+                                                        <div class="absolute top-full left-0 mt-1 w-full bg-white rounded-md shadow-lg border z-10 p-2">
+                                                            <input type="text" placeholder="Tìm kiếm môn học..." 
+                                                                [value]="group.searchTerm"
+                                                                (input)="updateSameDaySearchTerm(group.id, $any($event.target).value)"
+                                                                class="w-full p-2 mb-2 border rounded-md">
+                                                            <div class="max-h-40 overflow-y-auto">
+                                                                @for (subject of filteredSubjects(group); track subject.id) {
+                                                                    <label class="flex items-center p-2 hover:bg-slate-100 rounded-md">
+                                                                        <input type="checkbox" [checked]="group.subjects.includes(subject.id)"
+                                                                            (change)="toggleSubjectInSameDayGroup(group.id, subject.id)"
+                                                                            class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                                                                        <span class="ml-3 text-sm text-gray-700">{{ subject.name }}</span>
+                                                                    </label>
+                                                                }
+                                                            </div>
+                                                        </div>
+                                                    }
+                                                </td>
+                                                <td class="p-2 text-center">
+                                                    <button (click)="removeSameDayHeavyGroup(group.id)" class="p-1.5 text-slate-500 hover:text-red-600 hover:bg-red-100 rounded-md transition">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="w-4 h-4"><path fill-rule="evenodd" d="M5 3.25V4H2.75a.75.75 0 0 0 0 1.5h.3l.815 8.15A1.5 1.5 0 0 0 5.357 15h5.285a1.5 1.5 0 0 0 1.493-1.35l.815-8.15h.3a.75.75 0 0 0 0-1.5H11v-.75A2.25 2.25 0 0 0 8.75 1h-1.5A2.25 2.25 0 0 0 5 3.25Zm2.25-.75a.75.75 0 0 0-.75.75V4h3V3.25a.75.75 0 0 0-.75-.75h-1.5ZM6.05 6a.75.75 0 0 1 .787.713l.275 5.5a.75.75 0 0 1-1.498.075l-.275-5.5A.75.75 0 0 1 6.05 6Zm3.9 0a.75.75 0 0 1 .712.787l-.275 5.5a.75.75 0 0 1-1.498-.075l.275-5.5a.75.75 0 0 1 .786-.711Z" clip-rule="evenodd" /></svg>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    }
+                </div>
+
+                <!-- Accordion: Non-overlapping teaching -->
+                <div class="bg-white/70 backdrop-blur-sm rounded-xl shadow-md border border-slate-200/80 overflow-hidden transition-all duration-300">
+                    <button (click)="isNonOverlappingCollapsed.set(!isNonOverlappingCollapsed())" class="w-full flex justify-between items-center p-5 text-left hover:bg-slate-50/50 transition-colors">
+                        <h3 class="text-base font-semibold text-slate-800">Tiết giảng không chồng lấn</h3>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5 text-slate-500 transition-transform duration-300" [class.rotate-180]="!isNonOverlappingCollapsed()">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                        </svg>
+                    </button>
+                    @if(!isNonOverlappingCollapsed()) {
+                     <div class="p-5 border-t border-slate-200/80 pt-4 space-y-4">
+                        <div class="flex justify-end">
+                            <button (click)="addNonOverlappingRow()" class="bg-indigo-50 text-indigo-700 font-semibold py-1.5 px-3 rounded-md hover:bg-indigo-100 transition-colors text-xs flex items-center gap-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="w-4 h-4"><path d="M8.75 3.75a.75.75 0 0 0-1.5 0v3.5h-3.5a.75.75 0 0 0 0 1.5h3.5v3.5a.75.75 0 0 0 1.5 0v-3.5h3.5a.75.75 0 0 0 0-1.5h-3.5v-3.5Z" /></svg>
+                                Thêm dòng
+                            </button>
+                        </div>
+                        <div class="overflow-x-auto rounded-lg border border-slate-200">
+                            <table class="min-w-full text-sm">
+                                <thead class="bg-slate-100">
+                                    <tr>
+                                        <th class="p-3 font-semibold text-slate-600 text-left">Môn học</th>
+                                        <th class="p-3 font-semibold text-slate-600 text-left">Phòng học</th>
+                                        <th class="p-3 font-semibold text-slate-600 text-left">Số lớp tối đa học cùng 1 môn 1 tiết</th>
+                                        <th class="p-3 font-semibold text-slate-600 text-center w-16"></th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 bg-white">
+                                    @for(row of nonOverlappingPeriods(); track row.id) {
+                                    <tr class="hover:bg-slate-50/70">
+                                        <td class="p-2">
+                                            <select [value]="row.subjectId" (change)="updateNonOverlappingRow(row.id, 'subjectId', $any($event.target).value)" class="w-full text-sm border-slate-300 rounded-md shadow-sm">
+                                                <option value="">Chọn</option>
+                                                @for(subject of allSubjects(); track subject.id) {
+                                                    <option [value]="subject.id">{{ subject.name }}</option>
+                                                }
+                                            </select>
+                                        </td>
+                                        <td class="p-2">
+                                             <select [value]="row.roomId" (change)="updateNonOverlappingRow(row.id, 'roomId', $any($event.target).value)" class="w-full text-sm border-slate-300 rounded-md shadow-sm">
+                                                <option value="">Chọn</option>
+                                                @for(room of rooms(); track room.id) {
+                                                    <option [value]="room.id">{{ room.name }}</option>
+                                                }
+                                            </select>
+                                        </td>
+                                        <td class="p-2">
+                                            <input type="text" placeholder="Bấm vào đây để nhập" [value]="row.maxClasses" (change)="updateNonOverlappingRow(row.id, 'maxClasses', $any($event.target).value)" class="w-full text-sm border-slate-300 rounded-md shadow-sm">
+                                        </td>
+                                        <td class="p-2 text-center">
+                                            <button (click)="removeNonOverlappingRow(row.id)" class="p-1.5 text-slate-500 hover:text-red-600 hover:bg-red-100 rounded-md transition">
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="w-4 h-4"><path fill-rule="evenodd" d="M5 3.25V4H2.75a.75.75 0 0 0 0 1.5h.3l.815 8.15A1.5 1.5 0 0 0 5.357 15h5.285a1.5 1.5 0 0 0 1.493-1.35l.815-8.15h.3a.75.75 0 0 0 0-1.5H11v-.75A2.25 2.25 0 0 0 8.75 1h-1.5A2.25 2.25 0 0 0 5 3.25Zm2.25-.75a.75.75 0 0 0-.75.75V4h3V3.25a.75.75 0 0 0-.75-.75h-1.5ZM6.05 6a.75.75 0 0 1 .787.713l.275 5.5a.75.75 0 0 1-1.498.075l-.275-5.5A.75.75 0 0 1 6.05 6Zm3.9 0a.75.75 0 0 1 .712.787l-.275 5.5a.75.75 0 0 1-1.498-.075l.275-5.5a.75.75 0 0 1 .786-.711Z" clip-rule="evenodd" /></svg>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                     </div>
+                    }
+                </div>
+          </div>
+        </div>
+      }
+      @case(4) {
+        <div>
+          <!-- Step Header -->
+          <div class="pb-5 border-b border-slate-200">
+              <div class="flex items-center gap-4">
+                  <div class="flex-shrink-0 w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center">
+                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7 text-indigo-600">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 11.667 0l3.181-3.183m-4.991-2.691v4.992h-4.992v-4.992z" />
+                    </svg>
+                  </div>
+                  <div>
+                      <h2 class="text-2xl font-bold text-slate-800">Bước 4: Xếp lịch</h2>
+                      <p class="mt-1 text-sm text-slate-500">Chạy thuật toán thông minh để tạo thời khóa biểu dựa trên các ràng buộc đã thiết lập.</p>
+                  </div>
+              </div>
+          </div>
+          
+           <div class="mt-6 text-center flex flex-col items-center justify-center h-[450px]">
+            @if (isScheduling()) {
+              <!-- Scheduling in Progress -->
+              <h3 class="text-xl font-bold text-slate-800 mb-4">{{ schedulingStatusText() }}</h3>
+              <div class="w-full max-w-md bg-slate-200 rounded-full h-2.5 mb-4">
+                <div class="bg-indigo-600 h-2.5 rounded-full transition-all duration-500" [style.width.%]="schedulingProgress()"></div>
+              </div>
+              <p class="text-sm text-slate-500">Vui lòng đợi trong giây lát...</p>
+            } @else {
+              <!-- Ready to Start -->
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-16 h-16 text-indigo-400 mb-6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z" />
+              </svg>
+              <h3 class="text-2xl font-bold text-slate-800 mb-2">Sẵn sàng để tạo Thời khóa biểu</h3>
+              <p class="text-slate-600 mb-8 max-w-lg">Hệ thống sẽ phân tích tất cả các ràng buộc bạn đã cung cấp ở các bước trước để tạo ra một thời khóa biểu tối ưu. Quá trình này có thể mất vài phút.</p>
+              <button (click)="startScheduling()" class="flex items-center gap-3 bg-gradient-to-r from-indigo-600 to-blue-500 text-white font-bold py-3 px-8 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456Z" />
+                </svg>
+                Bắt đầu xếp lịch
+              </button>
+            }
+           </div>
+        </div>
+      }
+      @case(5) {
+        <div>
+          <!-- Step Header -->
+          <div class="pb-5 border-b border-slate-200">
+            <div class="flex items-center gap-4">
+                <div class="flex-shrink-0 w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center">
+                   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7 text-indigo-600">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                  </svg>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-800">Bước 5: Xem và Ban hành</h2>
+                    <p class="mt-1 text-sm text-slate-500">Xem lại kết quả và thực hiện các hành động tiếp theo.</p>
+                </div>
+            </div>
+          </div>
+          <!-- Scheduling Complete -->
+           <div class="mt-6 text-center flex flex-col items-center justify-center h-[450px]">
+              <div class="flex items-center justify-center w-20 h-20 bg-green-100 rounded-full mb-6">
+                 <svg class="w-12 h-12 text-green-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                 </svg>
+              </div>
+              <h3 class="text-2xl font-bold text-slate-800 mb-2">Hoàn tất!</h3>
+              <p class="text-slate-600 mb-8 max-w-lg">Thuật toán đã chạy xong và một thời khóa biểu mới đã được tạo thành công. Bạn muốn làm gì tiếp theo?</p>
+              <div class="grid grid-cols-2 gap-4 w-full max-w-lg">
+                <button class="bg-indigo-600 text-white font-semibold py-3 px-4 rounded-lg hover:bg-indigo-700 transition-colors shadow-lg">Xem thời khóa biểu</button>
+                <button class="bg-white text-slate-700 font-semibold py-3 px-4 rounded-lg hover:bg-slate-100 transition-colors border border-slate-300">Đánh giá chất lượng TKB</button>
+                <button class="bg-green-600 text-white font-semibold py-3 px-4 rounded-lg hover:bg-green-700 transition-colors shadow-lg">Ban hành thời khóa biểu</button>
+                <button (click)="restartScheduling()" class="bg-white text-slate-700 font-semibold py-3 px-4 rounded-lg hover:bg-slate-100 transition-colors border border-slate-300">Tạo lại thời khóa biểu</button>
+              </div>
+            </div>
+        </div>
+      }
+    }
+  </div>
+
+  <!-- Navigation Buttons -->
+  <div class="mt-8 flex justify-between">
+    @if (currentStep() > 1) {
+      <button (click)="prevStep()" [disabled]="isScheduling()" class="flex items-center gap-2 bg-white text-slate-700 font-semibold py-2 px-4 rounded-lg hover:bg-slate-100 transition-colors border border-slate-300 disabled:opacity-50 disabled:cursor-not-allowed">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+        </svg>
+        Quay lại
+      </button>
+    } @else {
+      <div></div>
+    }
+
+    @if (currentStep() < 4) {
+      <button (click)="nextStep()" class="flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-blue-500 text-white font-bold py-2 px-4 rounded-lg shadow-md hover:shadow-lg transition-all duration-300">
+        Lưu & Tiếp tục
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+        </svg>
+      </button>
+    }
+  </div>
+
+  <!-- Fixed Period Assignment Modal -->
+  @if (isFixedPeriodModalOpen()) {
+    <div class="fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-50 p-4" (click)="closeFixedPeriodModal()">
+      <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md" (click)="$event.stopPropagation()">
+        <form [formGroup]="fixedPeriodForm" (ngSubmit)="saveFixedPeriod()">
+          <div class="p-6 border-b border-slate-200">
+            <h3 class="text-lg font-bold text-slate-800">
+              Gán tiết học cố định cho 
+              @if (selectedScopeForFixed()?.type === 'class') {
+                {{ selectedScopeForFixed()?.name }}
+              } @else {
+                {{ selectedScopeForFixed()?.name }}
+              }
+            </h3>
+            <p class="text-sm text-slate-500">
+              @if (editingFixedPeriodCell(); as cell) {
+                {{ daysOfWeek[cell.dayIndex] }}, Tiết {{ periods[cell.periodIndex] }}
+              }
+            </p>
+          </div>
+          <div class="p-6 space-y-4">
+             <div>
+                <label for="subject" class="block text-sm font-medium text-slate-700 mb-1">Môn học</label>
+                <select id="subject" formControlName="subjectId" class="w-full border-slate-300 rounded-lg shadow-sm">
+                    <option value="" disabled>Chọn môn học</option>
+                    @for (subject of allSubjects(); track subject.id) {
+                        <option [value]="subject.id">{{ subject.name }}</option>
+                    }
+                </select>
+            </div>
+             <div>
+                <label for="teacher" class="block text-sm font-medium text-slate-700 mb-1">Giáo viên</label>
+                <select id="teacher" formControlName="teacherId" class="w-full border-slate-300 rounded-lg shadow-sm">
+                    <option value="" disabled>Chọn giáo viên</option>
+                     @for (teacher of teachers(); track teacher.id) {
+                        <option [value]="teacher.id">{{ teacher.name }}</option>
+                    }
+                </select>
+            </div>
+          </div>
+          <div class="p-6 bg-slate-50 rounded-b-2xl flex justify-between items-center">
+            <button type="button" (click)="clearFixedPeriod()" class="text-sm font-semibold text-red-600 px-4 py-2 rounded-lg hover:bg-red-100 transition-colors" [disabled]="!fixedPeriodForCell()">Xóa tiết</button>
+            <div>
+              <button type="button" (click)="closeFixedPeriodModal()" class="text-sm font-semibold text-slate-700 px-4 py-2 rounded-lg hover:bg-slate-200 transition-colors mr-2">Hủy</button>
+              <button type="submit" [disabled]="fixedPeriodForm.invalid" class="text-sm font-semibold text-white bg-indigo-600 px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Lưu</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+
+  <!-- Custom Subject Modal -->
+  @if (isCustomSubjectModalOpen()) {
+    <div class="fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-50 p-4" (click)="closeCustomSubjectModal()">
+      <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md" (click)="$event.stopPropagation()">
+        <form [formGroup]="customSubjectForm" (ngSubmit)="saveCustomSubject()">
+          <div class="p-6 border-b border-slate-200">
+            <h3 class="text-lg font-bold text-slate-800">
+                {{ editingCustomSubject() ? 'Chỉnh sửa Môn học' : 'Thêm Môn học mới' }}
+            </h3>
+            <p class="text-sm text-slate-500">Thêm các môn học đặc thù của trường bạn.</p>
+          </div>
+          <div class="p-6 space-y-4">
+             <div>
+                <label for="custom-subject-name" class="block text-sm font-medium text-slate-700 mb-1">Tên môn học</label>
+                <input id="custom-subject-name" type="text" formControlName="name" class="w-full px-3 py-2 border border-slate-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+             <div>
+                <label for="custom-subject-abbr" class="block text-sm font-medium text-slate-700 mb-1">Tên viết tắt</label>
+                <input id="custom-subject-abbr" type="text" formControlName="abbreviation" class="w-full px-3 py-2 border border-slate-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+          </div>
+          <div class="p-6 bg-slate-50 rounded-b-2xl flex justify-end">
+            <div>
+              <button type="button" (click)="closeCustomSubjectModal()" class="text-sm font-semibold text-slate-700 px-4 py-2 rounded-lg hover:bg-slate-200 transition-colors mr-2">Hủy</button>
+              <button type="submit" [disabled]="customSubjectForm.invalid" class="text-sm font-semibold text-white bg-indigo-600 px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Lưu</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+</div>
